@@ -35,7 +35,7 @@ const Footer = () => {
       <div>
         <hr />
         <p className="py-5 text-sm text-center">
-          Copyright 2025@ ShozabAli06 - All Right Reserved.
+          © 2026 Forever strore. All rights reserved. Powered by DevDiaries.
         </p>
       </div>
     </div>

@@ -1,9 +1,19 @@
 import { v2 as cloudinary } from "cloudinary";
 import productModel from "../models/productModel.js";
+import { getCloudinaryConfigError } from "../configs/cloudinary.js";
 
 // function for adding product
 const addProduct = async (req, res) => {
   try {
+    const cloudinaryConfigError = getCloudinaryConfigError();
+
+    if (cloudinaryConfigError) {
+      return res.json({
+        success: false,
+        message: `${cloudinaryConfigError}. Update your Cloudinary credentials in backend/.env before adding products.`,
+      });
+    }
+
     const {
       name,
       description,

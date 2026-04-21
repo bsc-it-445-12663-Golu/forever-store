@@ -27,6 +27,7 @@ const Orders = () => {
             item["payment"] = order.payment;
             item["date"] = order.date;
             item["paymentMethod"] = order.paymentMethod;
+            item["orderId"] = order._id;
             allOrdersItem.push(item);
           });
         });
@@ -47,9 +48,9 @@ const Orders = () => {
         <Title text1={"MY"} text2={"ORDERS"} />
       </div>
       <div>
-        {orderData.slice(0, 3).map((item, index) => (
+        {orderData.map((item, index) => (
           <div
-            key={index}
+            key={`${item.orderId}-${index}`}
             className="py-4 border-t border-b text-gray-700 flex flex-col md:flex-row md:items-center md:justify-between gap-4"
           >
             <div className="flex items-start gap-6 text-sm">
@@ -72,7 +73,9 @@ const Orders = () => {
                 </p>
                 <p className="mt-2">
                   Payment:{" "}
-                  <span className="text-gray-400">{item.paymentMethod}</span>
+                  <span className="text-gray-400">
+                    {item.paymentMethod} ({item.payment ? "Completed" : "Pending"})
+                  </span>
                 </p>
               </div>
             </div>

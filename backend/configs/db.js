@@ -5,7 +5,7 @@ const connectDB = async () => {
     console.log("Database Connected Successfully");
   });
 
-  await mongoose.connect(`${process.env.MONGODB_URI}/ecom`);
+  await mongoose.connect(process.env.MONGODB_URI);
 };
 
 export default connectDB;

@@ -5,6 +5,7 @@ import {
   placeOrderRazorpay,
   allOrders,
   userOrders,
+  singleOrder,
   updateStatus,
   verifyStripe,
 } from "../controllers/orderController.js";
@@ -15,6 +16,7 @@ const orderRouter = express.Router();
 
 // Admin Features
 orderRouter.post("/list", adminAuth, allOrders);
+orderRouter.post("/single", adminAuth, singleOrder);
 orderRouter.post("/status", adminAuth, updateStatus);
 
 // Payment features

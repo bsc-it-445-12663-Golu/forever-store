@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
+import { Link } from "react-router-dom";
 import { backendUrl, currency } from "../App";
 import { toast } from "react-toastify";
 import { assets } from "../assets/admin_assets/assets";
@@ -53,7 +54,15 @@ const Orders = ({ token }) => {
 
   return (
     <div>
-      <h3>Order Page</h3>
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between mb-4">
+        <h3 className="text-2xl font-semibold">Order Page</h3>
+        <Link
+          to="/reports"
+          className="inline-flex items-center justify-center rounded-sm border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 transition hover:bg-gray-50"
+        >
+          View Reports
+        </Link>
+      </div>
       <div>
         {orders.map((order, index) => (
           <div
@@ -120,6 +129,12 @@ const Orders = ({ token }) => {
               <option value="Out For Delivery">Out For Delivery</option>
               <option value="Delivered">Delivered</option>
             </select>
+            <Link
+              to={`/orders/${order._id}`}
+              className="border px-4 py-2 text-sm font-medium rounded-sm"
+            >
+              View Report
+            </Link>
           </div>
         ))}
       </div>
